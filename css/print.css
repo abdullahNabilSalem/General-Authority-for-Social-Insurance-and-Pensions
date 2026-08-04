@@ -1,0 +1,233 @@
+/* ==========================================================================
+   OFFICIAL GOVERNMENT REPORT PRINT STYLESHEET
+   Optimized for A4 Portrait, High Contrast B&W, and Arabic Typography
+   ========================================================================== */
+
+@media print {
+    /* Reset and hide everything else on the page */
+    html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif !important;
+        font-size: 11pt !important;
+        line-height: 1.5 !important;
+        direction: rtl !important;
+    }
+
+    /* Hide sidebar, main layout headers, and all modals/buttons */
+    body > *:not(#printReportArea),
+    .app-sidebar,
+    .main-header,
+    .content-body,
+    .modal-overlay,
+    .toast-container,
+    .btn,
+    button {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* Ensure print container occupies full width and is visible */
+    #printReportArea {
+        display: block !important;
+        visibility: visible !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+    }
+
+    /* Page Setup */
+    @page {
+        size: A4 portrait;
+        margin: 15mm 15mm 20mm 15mm;
+    }
+
+    /* Header styling */
+    .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .print-header-right {
+        text-align: right;
+        font-size: 10pt;
+        font-weight: bold;
+        line-height: 1.6;
+    }
+
+    .print-header-center {
+        text-align: center;
+    }
+
+    .print-header-center img {
+        height: 80px;
+        width: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .print-header-left {
+        text-align: left;
+        font-size: 9pt;
+        font-weight: bold;
+        line-height: 1.6;
+        direction: ltr;
+    }
+
+    /* Report Title */
+    .print-title {
+        text-align: center;
+        font-size: 14pt;
+        font-weight: bold;
+        margin: 10px 0 20px 0;
+        border-bottom: 1px solid #000000;
+        padding-bottom: 8px;
+        display: inline-block;
+        width: 100%;
+    }
+
+    /* Section Headings */
+    .print-section-title {
+        font-size: 12pt;
+        font-weight: bold;
+        margin: 15px 0 8px 0;
+        border-right: 4px solid #000000;
+        padding-right: 8px;
+    }
+
+    /* Retiree Information Table (Grid layout via traditional table for print compatibility) */
+    .retiree-info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    .retiree-info-table td {
+        border: 1px solid #000000;
+        padding: 6px 10px;
+        font-size: 10pt;
+        vertical-align: middle;
+        text-align: right;
+    }
+
+    .retiree-info-table td.label {
+        font-weight: bold;
+        background-color: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        width: 18%;
+    }
+
+    .retiree-info-table td.value {
+        width: 32%;
+    }
+
+    /* Beneficiaries Table */
+    .benef-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        page-break-inside: auto;
+    }
+
+    .benef-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    .benef-table th, .benef-table td {
+        border: 1px solid #000000;
+        padding: 6px 8px;
+        font-size: 9.5pt;
+        text-align: right;
+        vertical-align: middle;
+    }
+
+    .benef-table th {
+        background-color: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: bold;
+    }
+
+    /* Researcher Opinion Section */
+    .opinion-section {
+        margin: 20px 0;
+        border: 1px solid #000000;
+        padding: 12px;
+        page-break-inside: avoid;
+    }
+
+    .opinion-title {
+        font-weight: bold;
+        font-size: 11pt;
+        margin-bottom: 8px;
+        border-bottom: 1px solid #000000;
+        padding-bottom: 4px;
+    }
+
+    .opinion-content {
+        font-size: 10pt;
+        line-height: 1.6;
+        min-height: 70px;
+        white-space: pre-wrap;
+    }
+
+    /* Signature Section */
+    .signature-section {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        page-break-inside: avoid;
+        width: 100%;
+    }
+
+    .signature-box {
+        border: 1px solid #000000;
+        padding: 12px;
+        width: 48%;
+        box-sizing: border-box;
+    }
+
+    .signature-box-title {
+        font-weight: bold;
+        text-align: center;
+        border-bottom: 1px dashed #000000;
+        margin-bottom: 8px;
+        padding-bottom: 4px;
+    }
+
+    .signature-line {
+        margin-top: 8px;
+        font-size: 9.5pt;
+    }
+
+    /* Footer styling */
+    .print-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #000000;
+        padding-top: 6px;
+        font-size: 8.5pt;
+        color: #333333;
+        width: 100%;
+        direction: rtl;
+        background-color: #ffffff;
+    }
+}

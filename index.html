@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="بوابة الهيئة العامة للتأمينات والمعاشات - نظام إدارة المتقاعدين والمستفيدين">
+    <title data-i18n="gassp-portal">بوابة الهيئة العامة للتأمينات والمعاشات</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Design System -->
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════════════════════════
+         AUTHENTICATION VIEWS (LOGIN / LOGOUT SCREEN OVERLAYS)
+         ══════════════════════════════════════════════════════════ -->
+
+    <!-- Login Section Screen -->
+    <div id="loginSection" class="auth-screen-overlay" style="display: none;">
+        <!-- Login Card -->
+        <div class="auth-card" id="loginCard">
+            <div class="auth-header">
+                <img src="image/image-one.png" alt="GASSP Logo" class="auth-logo">
+                <h2 class="auth-title" id="authTitle" data-i18n="login-title">تسجيل الدخول إلى البوابة</h2>
+                <p class="auth-desc" id="authDesc" data-i18n="login-desc">الهيئة العامة للتأمينات والمعاشات</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label" id="lblUsername" data-i18n="username">اسم المستخدم</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="loginUsername" class="form-input" required
+                            placeholder="أدخل اسم المستخدم الخاص بك" data-i18n-placeholder="username-placeholder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblPassword" data-i18n="password">كلمة المرور</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="loginPassword" class="form-input" required
+                            placeholder="أدخل كلمة المرور الخاصة بك" data-i18n-placeholder="password-placeholder">
+                        <button type="button" id="btnTogglePassword" class="password-toggle-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit-btn" id="btnLoginSubmit"
+                    data-i18n="btn-login">تسجيل الدخول</button>
+                <div style="text-align: center; margin-top: var(--sp-4);">
+                    <a href="#" id="linkToRegister" class="auth-toggle-link"
+                        style="color: var(--color-secondary); font-size: var(--fs-xs); text-decoration: none;"
+                        data-i18n="link-to-register">ليس لديك
+                        حساب؟ سجل حساباً جديداً</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Register Card -->
+        <div class="auth-card" id="registerCard" style="display: none;">
+            <div class="auth-header">
+                <img src="image/image-one.png" alt="GASSP Logo" class="auth-logo">
+                <h2 class="auth-title" id="registerTitle" data-i18n="register-title">إنشاء حساب جديد</h2>
+                <p class="auth-desc" id="registerDesc" data-i18n="register-desc">تسجيل ملف مستخدم جديد للوصول إلى
+                    البوابة</p>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label" id="lblRegFullName" data-i18n="lblRegFullName">الاسم الكامل</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-id-card input-icon"></i>
+                        <input type="text" id="registerFullName" class="form-input" required
+                            placeholder="أدخل اسمك الكامل" data-i18n-placeholder="fullname-placeholder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblRegUsername" data-i18n="username">اسم المستخدم</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="registerUsername" class="form-input" required
+                            placeholder="أدخل اسم المستخدم الجديد" data-i18n-placeholder="username-placeholder">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblRegPassword" data-i18n="password">كلمة المرور</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="registerPassword" class="form-input" required
+                            placeholder="أدخل كلمة المرور الخاصة بك" data-i18n-placeholder="password-placeholder">
+                        <button type="button" id="btnToggleRegPassword" class="password-toggle-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" id="lblRegRole" data-i18n="lblRegRole">الدور الوظيفي</label>
+                    <select id="registerRole" class="form-select" required
+                        style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); color: #FFFFFF; padding: var(--sp-2);">
+                        <option value="مدير النظام" style="color: var(--color-text-primary);" data-i18n="role-admin">
+                            مدير النظام</option>
+                        <option value="مفتش ميداني" style="color: var(--color-text-primary);"
+                            data-i18n="role-inspector">مفتش ميداني</option>
+                        <option value="مدخل بيانات" style="color: var(--color-text-primary);"
+                            data-i18n="role-data-entry">مدخل بيانات</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit-btn" id="btnRegisterSubmit"
+                    data-i18n="btn-register">إنشاء الحساب
+                    وتفعيله</button>
+                <div style="text-align: center; margin-top: var(--sp-4);">
+                    <a href="#" id="linkToLogin" class="auth-toggle-link"
+                        style="color: var(--color-secondary); font-size: var(--fs-xs); text-decoration: none;"
+                        data-i18n="link-to-login">لديك حساب
+                        بالفعل؟ تسجيل الدخول</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logout Section Screen -->
+    <div id="logoutSection" class="auth-screen-overlay" style="display: none;">
+        <div class="auth-card logout-card">
+            <div class="logout-icon-wrap">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="auth-title" id="logoutTitle" data-i18n="toast-logout-title">تم تسجيل الخروج بنجاح</h2>
+            <p class="auth-desc" id="logoutDesc" style="margin-bottom: var(--sp-6); text-align: center;"
+                data-i18n="toast-logout-desc">تم إنهاء جلستك
+                بأمان. شكراً لاستخدامك بوابة الهيئة العامة للتأمينات والمعاشات.</p>
+            <button type="button" id="btnRelogin" class="btn btn-primary auth-submit-btn" data-i18n="btn-relogin">تسجيل
+                الدخول مرة أخرى</button>
+        </div>
+    </div>
+
+    <div class="app-container" id="appContainer">
+
+        <!-- ══════════════════════════════════════════════════════════
+             SIDEBAR NAVIGATION
+             ══════════════════════════════════════════════════════════ -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <img src="image/image-one.png" alt="GASSP Logo" class="brand-logo">
+                <div class="brand-title-wrap">
+                    <span class="brand-title" data-i18n="gassp-portal">بوابة التأمينات</span>
+                    <span class="brand-subtitle" data-i18n="rep-yemen">الجمهورية اليمنية</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="menu-item active" data-section="dashboard">
+                        <a href="#" class="menu-item-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span data-i18n="dashboard">لوحة التحكم الإحصائية</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-section="retirees">
+                        <a href="#" class="menu-item-link">
+                            <i class="fas fa-id-card"></i>
+                            <span data-i18n="retirees">سجلات المتقاعدين</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-section="beneficiaries">
+                        <a href="#" class="menu-item-link">
+                            <i class="fas fa-users-cog"></i>
+                            <span data-i18n="beneficiaries">ملف الورثة المستحقين</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-section="backups">
+                        <a href="#" class="menu-item-link">
+                            <i class="fas fa-database"></i>
+                            <span data-i18n="sync">النسخ الاحتياطي والترحيل</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-section="reports">
+                        <a href="#" class="menu-item-link">
+                            <i class="fas fa-file-contract"></i>
+                            <span data-i18n="reports">التقارير والاستعلامات</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-section="settings">
+                        <a href="#" class="menu-item-link">
+                            <i class="fas fa-sliders-h"></i>
+                            <span data-i18n="settings">إعدادات النظام</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar"><i class="fas fa-user-shield"></i></div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebarUserName">أحمد الديلمي</span>
+                    <span class="user-role" id="sidebarUserRole">مدير النظام</span>
+                </div>
+                <button id="btnSidebarLogout" class="btn-logout-sidebar" title="تسجيل الخروج" data-i18n-title="logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ══════════════════════════════════════════════════════════
+             MAIN PORTAL CONTENT
+             ══════════════════════════════════════════════════════════ -->
+        <main class="app-main">
+            <!-- Top Header Bar -->
+            <header class="main-header">
+                <ul class="breadcrumb-list" id="breadcrumbList">
+                    <li class="breadcrumb-item" data-i18n="home"><i class="fas fa-home"></i> الرئيسية</li>
+                    <li class="breadcrumb-separator"><i class="fas fa-chevron-left"></i></li>
+                    <li class="breadcrumb-item active" id="breadcrumbCurrentPage" data-i18n="dashboard">لوحة التحكم
+                        الإحصائية</li>
+                </ul>
+                <div class="header-actions">
+                    <button id="languageSwitchBtn" class="btn btn-outline btn-sm" data-i18n="language-switch">
+                        <i class="fas fa-globe"></i> English
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="App.seedData()"
+                        title="توليد بيانات اختبارية (1000 سجل)" data-i18n-title="seed-demo-title" id="btnSeedDemo">
+                        <i class="fas fa-magic"></i> <span data-i18n="seed-demo-btn">توليد بيانات ديمو</span>
+                    </button>
+                    <div id="connectionStatus" class="status-indicator">
+                        <span class="dot dot-online"></span> <span data-i18n="local-db-connected">متصل (قاعدة بيانات
+                            محلية)</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+
+                <!-- ─────────────────────────────────────────────────
+                     PAGE A: DASHBOARD
+                     ───────────────────────────────────────────────── -->
+                <section id="dashboard-section" class="app-section">
+                    <!-- Page Header Banner -->
+                    <div class="page-header"
+                        style="background: linear-gradient(135deg, rgba(20, 63, 36, 0.05) 0%, rgba(184, 142, 76, 0.05) 100%); padding: var(--sp-6); border-radius: var(--radius-xl); border: 1px solid var(--color-border); margin-bottom: var(--sp-6); display: flex; align-items: center; gap: var(--sp-4);">
+                        <div
+                            style="background: var(--color-primary-light); width: 56px; height: 56px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; color: var(--color-primary); flex-shrink: 0;">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h1 class="page-title" data-i18n="dashboard-title"
+                                style="margin-bottom: var(--sp-1); font-size: var(--fs-xl);">مؤشرات التقاعد العامة</h1>
+                            <p class="page-description" data-i18n="dashboard-desc"
+                                style="color: var(--color-text-secondary); font-size: var(--fs-base);">رصد لحظي لتوزيعات
+                                المتقاعدين، والورثة المستفيدين الموثقين في قاعدة البيانات المحلية.</p>
+                        </div>
+                    </div>
+
+                    <!-- KPI Statistics -->
+                    <div class="kpi-grid"
+                        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); margin-bottom: var(--sp-6);">
+                        <!-- Total Retirees Card -->
+                        <div class="kpi-card card-gov-primary"
+                            style="background: linear-gradient(135deg, var(--color-surface) 0%, rgba(20, 63, 36, 0.02) 100%); border: 1px solid var(--color-border); border-top: 4px solid var(--color-primary); border-radius: var(--radius-xl); padding: var(--sp-5); box-shadow: var(--shadow-sm); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between;"
+                            onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-lg)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)';">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                                <span class="kpi-label" data-i18n="kpi-registered-retirees"
+                                    style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin: 0; line-height: 1.4;">إجمالي
+                                    المتقاعدين المسجلين</span>
+                                <div
+                                    style="background: var(--color-primary-light); width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-primary); flex-shrink: 0;">
+                                    <i class="fas fa-id-card" style="font-size: 1.1rem;"></i>
+                                </div>
+                            </div>
+                            <div
+                                style="margin-top: var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-2);">
+                                <span class="kpi-value" id="kpiTotalRetirees"
+                                    style="font-size: var(--fs-3xl); font-weight: var(--fw-extrabold); color: var(--color-primary); line-height: 1;">0</span>
+                                <span style="font-size: var(--fs-xs); color: var(--color-text-muted);">ملف نشط</span>
+                            </div>
+                        </div>
+
+                        <!-- Total Heirs Card -->
+                        <div class="kpi-card card-gov-secondary"
+                            style="background: linear-gradient(135deg, var(--color-surface) 0%, rgba(184, 142, 76, 0.02) 100%); border: 1px solid var(--color-border); border-top: 4px solid var(--color-secondary); border-radius: var(--radius-xl); padding: var(--sp-5); box-shadow: var(--shadow-sm); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between;"
+                            onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-lg)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)';">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                                <span class="kpi-label" data-i18n="kpi-active-heirs"
+                                    style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin: 0; line-height: 1.4;">إجمالي
+                                    الورثة المستفيدين</span>
+                                <div
+                                    style="background: var(--color-secondary-light); width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-secondary); flex-shrink: 0;">
+                                    <i class="fas fa-users" style="font-size: 1.1rem;"></i>
+                                </div>
+                            </div>
+                            <div
+                                style="margin-top: var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-2);">
+                                <span class="kpi-value" id="kpiTotalBeneficiaries"
+                                    style="font-size: var(--fs-3xl); font-weight: var(--fw-extrabold); color: var(--color-secondary); line-height: 1;">0</span>
+                                <span style="font-size: var(--fs-xs); color: var(--color-text-muted);">مستفيد
+                                    معتمد</span>
+                            </div>
+                        </div>
+
+                        <!-- Local Sync State Card -->
+                        <div class="kpi-card"
+                            style="background: linear-gradient(135deg, var(--color-surface) 0%, rgba(27, 122, 61, 0.02) 100%); border: 1px solid var(--color-border); border-top: 4px solid var(--color-success); border-radius: var(--radius-xl); padding: var(--sp-5); box-shadow: var(--shadow-sm); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between;"
+                            onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-lg)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)';">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                                <span class="kpi-label"
+                                    style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin: 0; line-height: 1.4;">حالة
+                                    مزامنة النظام</span>
+                                <div
+                                    style="background: var(--color-success-light); width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-success); flex-shrink: 0;">
+                                    <i class="fas fa-server" style="font-size: 1.1rem;"></i>
+                                </div>
+                            </div>
+                            <div style="margin-top: var(--sp-4); display: flex; align-items: center; gap: var(--sp-2);">
+                                <span class="kpi-value"
+                                    style="font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--color-success); display: flex; align-items: center; gap: 8px; line-height: 1;">
+                                    <span class="dot dot-online"
+                                        style="display: inline-block; width: 8px; height: 8px;"></span>
+                                    نشط محلياً
+                                </span>
+                                <span
+                                    style="font-size: var(--fs-xs); color: var(--color-text-muted); margin-inline-start: auto;">اتصال
+                                    آمن</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Info Card -->
+                    <div class="card"
+                        style="box-shadow: var(--shadow-md); border-radius: var(--radius-xl); overflow: hidden;">
+                        <div class="card-header"
+                            style="background-color: var(--color-primary-light); border-bottom: 1px solid var(--color-border); padding: var(--sp-4) var(--sp-5);">
+                            <h3 class="card-title" data-i18n="about-system-title"
+                                style="color: var(--color-primary); font-weight: var(--fw-bold); display: flex; align-items: center; gap: var(--sp-2); margin: 0;">
+                                <i class="fas fa-info-circle"></i> حول النظام التقاعدي الموحد (GASSP Portal)
+                            </h3>
+                        </div>
+                        <div class="card-body" style="padding: var(--sp-6);">
+                            <p style="line-height: 1.85; font-size: var(--fs-base); color: var(--color-text-secondary); margin-bottom: var(--sp-6);"
+                                data-i18n="about-system-desc">
+                                هذا النظام مصمم لتمكين الفروع والمكاتب من إدارة وتحديث ملفات المتقاعدين والورثة
+                                المعتمدين محلياً، وبما يتيح مرونة كاملة في العمل دون الحاجة لاتصال بالإنترنت
+                                (Offline-First). يتم حفظ البيانات بالكامل وتحديثها بشكل فوري باستخدام تقنية
+                                <strong>IndexedDB</strong> المتطورة داخل المتصفح. يمكنك تصدير كشوفات البيانات وحفظ نسخ
+                                احتياطية للمطابقة.
+                            </p>
+
+                            <!-- Features Grid -->
+                            <div
+                                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); border-top: 1px solid var(--color-border); padding-top: var(--sp-6);">
+                                <div style="display: flex; gap: var(--sp-3);">
+                                    <div
+                                        style="color: var(--color-primary); font-size: 1.5rem; margin-top: var(--sp-1);">
+                                        <i class="fas fa-cloud-sun"></i>
+                                    </div>
+                                    <div>
+                                        <h4
+                                            style="font-weight: var(--fw-bold); color: var(--color-text-primary); margin-bottom: var(--sp-1);">
+                                            العمل دون اتصال</h4>
+                                        <p
+                                            style="font-size: var(--fs-xs); color: var(--color-text-muted); line-height: 1.5;">
+                                            استمرارية كاملة للعمل عند انقطاع الشبكة مع حفظ تلقائي فوري.</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: var(--sp-3);">
+                                    <div
+                                        style="color: var(--color-secondary); font-size: 1.5rem; margin-top: var(--sp-1);">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div>
+                                        <h4
+                                            style="font-weight: var(--fw-bold); color: var(--color-text-primary); margin-bottom: var(--sp-1);">
+                                            تأمين البيانات</h4>
+                                        <p
+                                            style="font-size: var(--fs-xs); color: var(--color-text-muted); line-height: 1.5;">
+                                            تخزين محلي مشفر ومحمي يضمن سرية وسرعة معالجة الملفات.</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: var(--sp-3);">
+                                    <div style="color: var(--color-info); font-size: 1.5rem; margin-top: var(--sp-1);">
+                                        <i class="fas fa-print"></i>
+                                    </div>
+                                    <div>
+                                        <h4
+                                            style="font-weight: var(--fw-bold); color: var(--color-text-primary); margin-bottom: var(--sp-1);">
+                                            طباعة التقارير</h4>
+                                        <p
+                                            style="font-size: var(--fs-xs); color: var(--color-text-muted); line-height: 1.5;">
+                                            إصدار فوري لتقارير الحالة الاجتماعية والورثة مع خيارات التعميد والتوقيع.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ─────────────────────────────────────────────────
+                     PAGE B: RETIREES MANAGEMENT
+                     ───────────────────────────────────────────────── -->
+                <section id="retirees-section" class="app-section" style="display: none;">
+                    <div class="page-header page-header-actions">
+                        <div>
+                            <h1 class="page-title" data-i18n="retirees-directory">دليل سجلات المتقاعدين</h1>
+                            <p class="page-description" data-i18n="retirees-desc">استعراض وتصفية وبحث ملفات المتقاعدين
+                                المدنيين والعسكريين وقوى
+                                الأمن.</p>
+                        </div>
+                        <button class="btn btn-primary" id="btnOpenAddRetireeModal" data-i18n="btn-add-retiree">
+                            <i class="fas fa-user-plus"></i> إضافة متقاعد جديد
+                        </button>
+                    </div>
+
+                    <!-- Filter Panel -->
+                    <div class="card card-gov-secondary" style="margin-bottom: var(--sp-4);">
+                        <div class="card-body">
+                            <form id="retireesFilterForm" class="form-grid">
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="search-keyword">كلمة البحث المفتاحية</label>
+                                    <input type="text" id="retireeSearchName" class="form-input"
+                                        placeholder="الاسم، رقم التأمين، رقم الربط..."
+                                        data-i18n-placeholder="search-keyword-placeholder">
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="filter-category">الفئة التقاعدية</label>
+                                    <select id="retireeFilterCategory" class="form-select">
+                                        <option value="" data-i18n="all-categories">كافة الفئات</option>
+                                        <option value="Heirs" data-i18n="Heirs">ورثة</option>
+                                        <option value="Living" data-i18n="Living">أحياء</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="field-gov">المحافظة</label>
+                                    <select id="retireeFilterGov" class="form-select">
+                                        <option value="" data-i18n="all-govs">كافة المحافظات</option>
+                                        <option value="Sanaa" data-i18n="gov-sanaa">فرع صنعاء</option>
+                                        <option value="Aden" data-i18n="gov-aden">فرع عدن</option>
+                                        <option value="Taiz" data-i18n="gov-taiz">فرع تعز</option>
+                                        <option value="Ibb" data-i18n="gov-ibb">فرع إب</option>
+                                        <option value="Hodeidah" data-i18n="gov-hodeidah">فرع الحديدة</option>
+                                        <option value="Mukalla" data-i18n="gov-mukalla">فرع المكلا</option>
+                                        <option value="Sayun" data-i18n="gov-sayun">فرع سيئون</option>
+                                        <option value="Shabwah" data-i18n="gov-shabwah">فرع شبوة</option>
+                                        <option value="AlMahrah" data-i18n="gov-almahrah">فرع المهرة</option>
+                                        <option value="Lahj" data-i18n="gov-lahj">فرع لحج</option>
+                                        <option value="AlDhale" data-i18n="gov-aldhale">فرع الضالع</option>
+                                        <option value="Marib" data-i18n="gov-marib">فرع مأرب</option>
+                                        <option value="Socotra" data-i18n="gov-socotra">فرع سقطرى</option>
+                                        <option value="Abyan" data-i18n="gov-abyan">فرع أبين</option>
+                                        <option value="Amran" data-i18n="gov-amran">فرع عمران</option>
+                                        <option value="Dhamar" data-i18n="gov-dhamar">فرع ذمار</option>
+                                        <option value="Saada" data-i18n="gov-saada">فرع صعدة</option>
+                                        <option value="AlJawf" data-i18n="gov-aljawf">فرع الجوف</option>
+                                        <option value="AlBayda" data-i18n="gov-albayda">فرع البيضاء</option>
+                                        <option value="AlMahwit" data-i18n="gov-almahwit">فرع المحويت</option>
+                                        <option value="Hajjah" data-i18n="gov-hajjah">فرع حجة</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="filter-status">حالة التحقق</label>
+                                    <select id="retireeFilterStatus" class="form-select">
+                                        <option value="" data-i18n="all-statuses">كافة الحالات</option>
+                                        <option value="Eligible" data-i18n="Eligible">مستحق الأهلية</option>
+                                        <option value="Deceased" data-i18n="Deceased">متوفى</option>
+                                        <option value="Suspended" data-i18n="Suspended">موقوف مؤقتاً</option>
+                                        <option value="Pending" data-i18n="Pending">قيد المراجعة</option>
+                                    </select>
+                                </div>
+                                <div class="col-12" style="display: flex; justify-content: flex-end;">
+                                    <button class="btn btn-outline btn-sm" id="retireesBtnResetFilters"
+                                        data-i18n="btn-reset-filters">
+                                        <i class="fas fa-undo"></i> إعادة تعيين الفلاتر
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Retirees Data Table -->
+                    <div class="card">
+                        <div class="card-body" style="padding: 0;">
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="col-ins-code">رقم التأمين</th>
+                                            <th data-i18n="col-fullname">الاسم الكامل للمتقاعد</th>
+                                            <th data-i18n="col-linking">رقم الربط (8 أرقام)</th>
+                                            <th data-i18n="col-category">الفئة</th>
+                                            <th data-i18n="col-governorate">المحافظة</th>
+                                            <th data-i18n="col-status">حالة الملف</th>
+                                            <th data-i18n="col-actions">الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="retireesTableBody">
+                                        <!-- Rendered dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="table-footer">
+                            <span id="retireesPaginationSummary">عرض 0 إلى 0 من إجمالي 0 متقاعدين</span>
+                            <div class="pagination-controls" id="retireesPagination">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ─────────────────────────────────────────────────
+                     PAGE C: BENEFICIARIES WORKSPACE
+                     ───────────────────────────────────────────────── -->
+                <section id="beneficiaries-section" class="app-section" style="display: none;">
+                    <div class="page-header">
+                        <h1 class="page-title" data-i18n="benef-workspace-title">ملف الورثة المستحقين (المستفيدين)</h1>
+                        <p class="page-description" data-i18n="benef-workspace-desc">ابحث عن المتقاعد لتحميل ملفه
+                            المعتمد وجدولة مستحقات الورثة الشرعيين.
+                        </p>
+                    </div>
+
+                    <!-- Search Lookup -->
+                    <div class="card card-gov-secondary" style="margin-bottom: var(--sp-4);">
+                        <div class="card-body">
+                            <div style="display: flex; gap: var(--sp-3); max-width: 550px;">
+                                <input type="text" id="benefRetireeSearchInput"
+                                    placeholder="أدخل رقم تأمين المتقاعد (9 أرقام)..." class="form-input"
+                                    data-i18n-placeholder="benef-search-placeholder">
+                                <button class="btn btn-primary" id="benefBtnRetireeSearch"
+                                    data-i18n="btn-load-workspace">
+                                    <i class="fas fa-search-plus"></i> تحميل الملف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="benefEmptyState" class="card"
+                        style="text-align: center; padding: var(--sp-10) var(--sp-6);">
+                        <div class="card-body"
+                            style="display: flex; flex-direction: column; align-items: center; gap: var(--sp-4);">
+                            <div style="font-size: 3rem; color: var(--color-secondary); opacity: 0.35;">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <h3 style="color: var(--color-text-primary); font-weight: var(--fw-semibold);"
+                                data-i18n="empty-workspace-title">مساحة العمل
+                                غير نشطة</h3>
+                            <p style="max-width: 480px; color: var(--color-text-muted); font-size: var(--fs-sm);"
+                                data-i18n="empty-workspace-desc">
+                                يرجى الاستعلام عن المتقاعد أعلاه باستخدام رقم التأمين الخاص به لتحميل ملف العائلة وجدولة
+                                الورثة المستحقين للحصة التقاعدية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Retiree Profile Summary -->
+                    <div id="benefRetireeProfileContainer" style="display: none; margin-top: var(--sp-4);">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title" data-i18n="prof-card-title"><i class="fas fa-id-badge"></i>
+                                    تفاصيل ملف المتقاعد المحدد</h3>
+                                <div style="display: flex; gap: var(--sp-2); align-items: center;">
+                                    <button class="btn btn-primary btn-sm" id="btnPrintReport">
+                                        <i class="fas fa-print"></i> طباعة
+                                    </button>
+                                    <button class="btn btn-outline btn-sm"
+                                        onclick="window.beneficiaryUI.resetWorkspace()" data-i18n="btn-close-profile">
+                                        <i class="fas fa-times"></i> إغلاق الملف
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="profile-card">
+                                    <div class="profile-avatar-wrap">
+                                        <i class="fas fa-user-shield"></i>
+                                    </div>
+                                    <div class="profile-details-grid">
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="prof-fullname">الاسم الكامل</span>
+                                            <span class="profile-value" id="profName">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="prof-ins-code">رقم التأمين</span>
+                                            <span class="profile-value" id="profInsNo">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="prof-employer">جهة العمل</span>
+                                            <span class="profile-value" id="profEmployer">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="prof-status">حالة الملف</span>
+                                            <span class="profile-value badge" id="profStatus">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="field-linking">رقم الربط</span>
+                                            <span class="profile-value" id="profLinkingNo">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="field-category">الفئة</span>
+                                            <span class="profile-value" id="profCategory">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="field-district">المديرية</span>
+                                            <span class="profile-value" id="profDistrict">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="prof-address">العنوان</span>
+                                            <span class="profile-value" id="profAddress">-</span>
+                                        </div>
+                                        <div class="profile-field" id="profDodGroup" style="display: none;">
+                                            <span class="profile-label" data-i18n="field-dod">تاريخ الوفاة</span>
+                                            <span class="profile-value" id="profDod">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="field-dob">تاريخ الميلاد</span>
+                                            <span class="profile-value" id="profDob">-</span>
+                                        </div>
+                                        <div class="profile-field">
+                                            <span class="profile-label" data-i18n="prof-research-type">نوع البحث</span>
+                                            <span class="profile-value" id="profResearch">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beneficiary Workspace Tables -->
+                    <div id="addBeneficiaryFormContainer" style="display: none; margin-top: var(--sp-4);">
+                        <div style="display: flex; flex-direction: column; gap: var(--sp-4);">
+
+                            <!-- Active Heirs Table -->
+                            <div class="card card-gov-primary">
+                                <div class="card-header">
+                                    <h3 class="card-title" data-i18n="card-active-heirs"><i
+                                            class="fas fa-address-book"></i> الورثة المسجلون حالياً
+                                        بالملف</h3>
+                                    <button class="btn btn-primary btn-sm" id="btnOpenAddBenefModal"
+                                        data-i18n="btn-add-heir">
+                                        <i class="fas fa-user-plus"></i> إضافة وريث جديد للملف
+                                    </button>
+                                </div>
+                                <div class="card-body" style="padding: 0;">
+                                    <div class="table-responsive">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th data-i18n="field-benef-name">اسم المستفيد الكامل</th>
+                                                    <th data-i18n="field-relationship">صلة القرابة</th>
+                                                    <th data-i18n="field-marital-status">الحالة الاجتماعية</th>
+                                                    <th data-i18n="field-employment-status">الحالة المهنية</th>
+                                                    <th data-i18n="field-health-status">الوضع الصحي</th>
+                                                    <th data-i18n="field-eligibility-status">حالة الأهلية</th>
+                                                    <th data-i18n="col-actions">الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="existingBenefTableBody">
+                                                <!-- Populated dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Temporary Staging Table -->
+                            <div class="card card-gov-secondary">
+                                <div class="card-header" style="flex-wrap: wrap; gap: var(--sp-3);">
+                                    <div style="flex: 1; min-width: 200px;">
+                                        <h3 class="card-title" data-i18n="card-staging-title"><i
+                                                class="fas fa-table-cells"></i> التجهيز المؤقت للورثة
+                                            الجدد</h3>
+                                        <span class="card-subtitle" data-i18n="card-staging-sub">قائمة مراجعة مؤقتة.
+                                            انقر على ترحيل لحفظهم بشكل دائم
+                                            بالملف التقاعدي.</span>
+                                    </div>
+                                    <button class="btn btn-primary btn-sm" id="benefBtnCommit" disabled
+                                        data-i18n="btn-save-commit">
+                                        <i class="fas fa-save"></i> ترحيل وحفظ البيانات المؤقتة
+                                    </button>
+                                </div>
+                                <div class="card-body" style="padding: 0;">
+                                    <div class="table-responsive">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th data-i18n="field-benef-name">اسم المستفيد الكامل</th>
+                                                    <th data-i18n="field-relationship">صلة القرابة</th>
+                                                    <th data-i18n="field-marital-status">الحالة الاجتماعية</th>
+                                                    <th data-i18n="field-employment-status">الحالة المهنية</th>
+                                                    <th data-i18n="field-health-status">الوضع الصحي</th>
+                                                    <th data-i18n="field-eligibility-status">حالة الأهلية</th>
+                                                    <th data-i18n="col-actions">الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tempBenefTableBody">
+                                                <!-- Populated dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ─────────────────────────────────────────────────
+                     PAGE D: DATA BACKUPS
+                     ───────────────────────────────────────────────── -->
+                <section id="backups-section" class="app-section" style="display: none;">
+                    <div class="page-header">
+                        <h1 class="page-title" data-i18n="backups-title">النسخ الاحتياطي ونقل البيانات</h1>
+                        <p class="page-description" data-i18n="backups-desc">تصدير قاعدة البيانات بالكامل أو استيراد
+                            كشوفات النسخ الاحتياطي
+                            للمطابقة والترحيل.</p>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <!-- Export Card -->
+                        <div class="card card-gov-primary col-6">
+                            <div class="card-header">
+                                <h3 class="card-title" data-i18n="export-title"><i class="fas fa-file-export"></i> تصدير
+                                    البيانات (JSON Backup)
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <p style="margin-bottom: var(--sp-5); line-height: 1.85;" data-i18n="export-desc">
+                                    يقوم هذا الإجراء بتجميع كافة سجلات المتقاعدين والورثة المعتمدين مع معطيات الإصدار
+                                    والتوثيق، وتحميلها في ملف JSON واحد آمن ومناسب للمطابقة المركزية.
+                                </p>
+                                <button class="btn btn-primary" onclick="window.backupService.exportBackup()"
+                                    style="width: 100%;" data-i18n="btn-export-backup">
+                                    <i class="fas fa-download"></i> تصدير وتحميل النسخة الاحتياطية
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Import Card -->
+                        <div class="card card-gov-secondary col-6">
+                            <div class="card-header">
+                                <h3 class="card-title" data-i18n="import-title"><i class="fas fa-file-import"></i>
+                                    استيراد وتحديث البيانات</h3>
+                            </div>
+                            <div class="card-body" style="display: flex; flex-direction: column; gap: var(--sp-4);">
+                                <p style="line-height: 1.85;" data-i18n="import-desc">
+                                    اختر ملف النسخ الاحتياطي الامتداد (.json) وحدد استراتيجية الترحيل المطلوبة لدمج
+                                    السجلات أو استبدالها بالكامل.
+                                </p>
+
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="lbl-import-file">ملف الاستيراد</label>
+                                    <input type="file" id="importFile" class="form-input" accept=".json"
+                                        style="padding-top: var(--sp-2);">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="lbl-import-strategy">طريقة استيراد ودمج
+                                        البيانات</label>
+                                    <div class="radio-group-inline" style="margin-top: var(--sp-1);">
+                                        <label class="radio-label">
+                                            <input type="radio" name="importMode" value="merge" checked
+                                                class="radio-input">
+                                            <span data-i18n="import-merge-label">دمج البيانات مع تحديث المكرر
+                                                (Merge)</span>
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" name="importMode" value="replace" class="radio-input">
+                                            <span data-i18n="import-replace-label">مسح قاعدة البيانات واستبدالها بالكامل
+                                                (Replace)</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-secondary" onclick="App.handleImportBackup()"
+                                    style="width: 100%;" data-i18n="btn-run-import">
+                                    <i class="fas fa-upload"></i> تشغيل معالجة الاستيراد
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ─────────────────────────────────────────────────
+                     PAGE E: REPORTS & QUERIES
+                     ───────────────────────────────────────────────── -->
+                <section id="reports-section" class="app-section" style="display: none;">
+                    <div class="page-header page-header-actions">
+                        <div>
+                            <h1 class="page-title" data-i18n="reports-title">منشئ التقارير والاستعلامات</h1>
+                            <p class="page-description" data-i18n="reports-desc">تصفية متقدمة لقاعدة البيانات، استخراج
+                                إحصائيات الدفع، وتصدير أو طباعة الكشوفات الرسمية.</p>
+                        </div>
+                        <div style="display: flex; gap: var(--sp-2);">
+                            <button class="btn btn-outline" id="reportsBtnPrint" data-i18n="btn-print-report">
+                                <i class="fas fa-print"></i> طباعة التقرير
+                            </button>
+                            <button class="btn btn-primary" id="reportsBtnExport" data-i18n="btn-export-csv">
+                                <i class="fas fa-file-csv"></i> تصدير Excel / CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter panel -->
+                    <div class="card card-gov-secondary" style="margin-bottom: var(--sp-4);">
+                        <div class="card-body">
+                            <form id="reportsFilterForm" class="form-grid">
+                                <!-- Row 1 -->
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="search-keyword">كلمة البحث</label>
+                                    <input type="text" id="reportSearch" class="form-input"
+                                        placeholder="الاسم، رقم التأمين..."
+                                        data-i18n-placeholder="search-placeholder-short">
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="filter-category">الفئة التقاعدية</label>
+                                    <select id="reportCategory" class="form-select">
+                                        <option value="" data-i18n="all-categories">كافة الفئات</option>
+                                        <option value="Heirs" data-i18n="Heirs">ورثة</option>
+                                        <option value="Living" data-i18n="Living">أحياء</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="field-gov">المحافظة</label>
+                                    <select id="reportGov" class="form-select">
+                                        <option value="" data-i18n="all-govs">كافة المحافظات</option>
+                                        <option value="Sanaa" data-i18n="gov-sanaa">فرع صنعاء</option>
+                                        <option value="Aden" data-i18n="gov-aden">فرع عدن</option>
+                                        <option value="Taiz" data-i18n="gov-taiz">فرع تعز</option>
+                                        <option value="Ibb" data-i18n="gov-ibb">فرع إب</option>
+                                        <option value="Hodeidah" data-i18n="gov-hodeidah">فرع الحديدة</option>
+                                        <option value="Mukalla" data-i18n="gov-mukalla">فرع المكلا</option>
+                                        <option value="Sayun" data-i18n="gov-sayun">فرع سيئون</option>
+                                        <option value="Shabwah" data-i18n="gov-shabwah">فرع شبوة</option>
+                                        <option value="AlMahrah" data-i18n="gov-almahrah">فرع المهرة</option>
+                                        <option value="Lahj" data-i18n="gov-lahj">فرع لحج</option>
+                                        <option value="AlDhale" data-i18n="gov-aldhale">فرع الضالع</option>
+                                        <option value="Marib" data-i18n="gov-marib">فرع مأرب</option>
+                                        <option value="Socotra" data-i18n="gov-socotra">فرع سقطرى</option>
+                                        <option value="Abyan" data-i18n="gov-abyan">فرع أبين</option>
+                                        <option value="Amran" data-i18n="gov-amran">فرع عمران</option>
+                                        <option value="Dhamar" data-i18n="gov-dhamar">فرع ذمار</option>
+                                        <option value="Saada" data-i18n="gov-saada">فرع صعدة</option>
+                                        <option value="AlJawf" data-i18n="gov-aljawf">فرع الجوف</option>
+                                        <option value="AlBayda" data-i18n="gov-albayda">فرع البيضاء</option>
+                                        <option value="AlMahwit" data-i18n="gov-almahwit">فرع المحويت</option>
+                                        <option value="Hajjah" data-i18n="gov-hajjah">فرع حجة</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="filter-status">حالة الملف</label>
+                                    <select id="reportStatus" class="form-select">
+                                        <option value="" data-i18n="all-statuses">كافة الحالات</option>
+                                        <option value="Eligible" data-i18n="Eligible">مستحق الأهلية</option>
+                                        <option value="Deceased" data-i18n="Deceased">متوفى</option>
+                                        <option value="Suspended" data-i18n="Suspended">موقوف مؤقتاً</option>
+                                        <option value="Pending" data-i18n="Pending">قيد المراجعة</option>
+                                    </select>
+                                </div>
+
+                                <!-- Row 2 -->
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="filter-age-range">الفئة العمرية
+                                        (متقاعد)</label>
+                                    <select id="reportAgeRange" class="form-select">
+                                        <option value="" data-i18n="all-ages">كافة الأعمار</option>
+                                        <option value="under60" data-i18n="under-60">أقل من 60 سنة</option>
+                                        <option value="60-70" data-i18n="60-70-range">من 60 إلى 70 سنة</option>
+                                        <option value="70-80" data-i18n="70-80-range">من 70 إلى 80 سنة</option>
+                                        <option value="above80" data-i18n="above-80">أكبر من 80 سنة</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label" data-i18n="filter-heirs-count">عدد الورثة
+                                        المستحقين</label>
+                                    <select id="reportHeirsCount" class="form-select">
+                                        <option value="" data-i18n="all">الكل</option>
+                                        <option value="none" data-i18n="no-heirs">بدون ورثة</option>
+                                        <option value="1-2" data-i18n="1-2-heirs">1 - 2 ورثة</option>
+                                        <option value="3+" data-i18n="3-plus-heirs">3 ورثة أو أكثر</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label">تاريخ البدء</label>
+                                    <input type="date" id="reportStartDate" class="form-input">
+                                </div>
+                                <div class="form-group col-3">
+                                    <label class="form-label">تاريخ الانتهاء</label>
+                                    <input type="date" id="reportEndDate" class="form-input">
+                                </div>
+
+                                <!-- Row 3 -->
+                                <div class="col-12"
+                                    style="display: flex; justify-content: flex-end; margin-top: var(--sp-2);">
+                                    <button class="btn btn-outline" id="reportsBtnReset" style="min-width: 180px;">
+                                        <i class="fas fa-undo"></i> إعادة تعيين الفلاتر
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Summary Bar -->
+                    <div class="kpi-grid-4"
+                        style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-bottom: var(--sp-6);">
+                        <!-- Matched Retirees -->
+                        <div class="kpi-card kpi-green"
+                            style="background: linear-gradient(135deg, var(--color-surface) 0%, rgba(20, 63, 36, 0.02) 100%); border: 1px solid var(--color-border); border-top: 4px solid var(--color-primary); border-radius: var(--radius-xl); padding: var(--sp-5); box-shadow: var(--shadow-sm); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between;"
+                            onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-lg)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)';">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                                <span class="kpi-label" data-i18n="kpi-matched-retirees"
+                                    style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin: 0; line-height: 1.4;">المتقاعدين
+                                    المطابقين</span>
+                                <div
+                                    style="background: var(--color-primary-light); width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-primary); flex-shrink: 0;">
+                                    <i class="fas fa-id-card" style="font-size: 1.1rem;"></i>
+                                </div>
+                            </div>
+                            <div
+                                style="margin-top: var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-2);">
+                                <span class="kpi-value" id="repKpiRetirees"
+                                    style="font-size: var(--fs-2xl); font-weight: var(--fw-extrabold); color: var(--color-primary); line-height: 1;">0</span>
+                                <span style="font-size: var(--fs-2xs); color: var(--color-text-muted);">ملف مطابق</span>
+                            </div>
+                        </div>
+
+                        <!-- Matched Heirs -->
+                        <div class="kpi-card"
+                            style="background: linear-gradient(135deg, var(--color-surface) 0%, rgba(184, 142, 76, 0.02) 100%); border: 1px solid var(--color-border); border-top: 4px solid var(--color-secondary); border-radius: var(--radius-xl); padding: var(--sp-5); box-shadow: var(--shadow-sm); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between;"
+                            onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-lg)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)';">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                                <span class="kpi-label" data-i18n="kpi-matched-heirs"
+                                    style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin: 0; line-height: 1.4;">المستفيدين
+                                    المطابقين</span>
+                                <div
+                                    style="background: var(--color-secondary-light); width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-secondary); flex-shrink: 0;">
+                                    <i class="fas fa-users" style="font-size: 1.1rem;"></i>
+                                </div>
+                            </div>
+                            <div
+                                style="margin-top: var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-2);">
+                                <span class="kpi-value" id="repKpiBeneficiaries"
+                                    style="font-size: var(--fs-2xl); font-weight: var(--fw-extrabold); color: var(--color-secondary); line-height: 1;">0</span>
+                                <span style="font-size: var(--fs-2xs); color: var(--color-text-muted);">مستفيد
+                                    مطابق</span>
+                            </div>
+                        </div>
+
+                        <!-- Average Age -->
+                        <div class="kpi-card"
+                            style="background: linear-gradient(135deg, var(--color-surface) 0%, rgba(29, 111, 181, 0.02) 100%); border: 1px solid var(--color-border); border-top: 4px solid var(--color-info); border-radius: var(--radius-xl); padding: var(--sp-5); box-shadow: var(--shadow-sm); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between;"
+                            onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-lg)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)';">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                                <span class="kpi-label" data-i18n="kpi-avg-age"
+                                    style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin: 0; line-height: 1.4;">متوسط
+                                    عمر المتقاعد</span>
+                                <div
+                                    style="background: var(--color-info-light); width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-info); flex-shrink: 0;">
+                                    <i class="fas fa-birthday-cake" style="font-size: 1.1rem;"></i>
+                                </div>
+                            </div>
+                            <div
+                                style="margin-top: var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-2);">
+                                <span class="kpi-value" id="repKpiAvgAge"
+                                    style="font-size: var(--fs-2xl); font-weight: var(--fw-extrabold); color: var(--color-info); line-height: 1;">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Disbursement -->
+                        <div class="kpi-card"
+                            style="background: linear-gradient(135deg, var(--color-surface) 0%, rgba(27, 122, 61, 0.02) 100%); border: 1px solid var(--color-border); border-top: 4px solid var(--color-success); border-radius: var(--radius-xl); padding: var(--sp-5); box-shadow: var(--shadow-sm); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; justify-content: space-between;"
+                            onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--shadow-lg)';"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow-sm)';">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
+                                <span class="kpi-label" data-i18n="kpi-monthly-disbursement"
+                                    style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); margin: 0; line-height: 1.4;">إجمالي
+                                    المستحقات (شهرياً)</span>
+                                <div
+                                    style="background: var(--color-success-light); width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--color-success); flex-shrink: 0;">
+                                    <i class="fas fa-money-bill-wave" style="font-size: 1.1rem;"></i>
+                                </div>
+                            </div>
+                            <div
+                                style="margin-top: var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-2);">
+                                <span class="kpi-value" id="repKpiDisbursement"
+                                    style="font-size: var(--fs-xl); font-weight: var(--fw-extrabold); color: var(--color-success); line-height: 1;">0
+                                    YER</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Data Table -->
+                    <div class="card">
+                        <div class="card-body" style="padding: 0;">
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="col-ins-code">رقم التأمين</th>
+                                            <th data-i18n="col-fullname">اسم المتقاعد</th>
+                                            <th data-i18n="col-category">الفئة</th>
+                                            <th data-i18n="col-governorate">المحافظة</th>
+                                            <th data-i18n="col-status">حالة الملف</th>
+                                            <th data-i18n="col-heirs-count">عدد الورثة</th>
+                                            <th data-i18n="col-pension-estimated">المعاش المقدر (ريال)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="reportsTableBody">
+                                        <!-- Rendered dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="table-footer">
+                            <span id="reportsPaginationSummary">عرض 0 إلى 0 من إجمالي 0 سجلات</span>
+                            <div class="pagination-controls" id="reportsPagination">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ─────────────────────────────────────────────────
+                     PAGE F: PORTAL SETTINGS
+                     ───────────────────────────────────────────────── -->
+                <section id="settings-section" class="app-section" style="display: none;">
+                    <div class="page-header">
+                        <h1 class="page-title" data-i18n="settings-title">إعدادات وتكوين النظام</h1>
+                        <p class="page-description" data-i18n="settings-desc">إدارة تفاصيل فرع المحافظة، والمظهر البصري،
+                            وسياسات التحقق.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <!-- System policy card -->
+                        <div class="card card-gov-primary col-12">
+                            <div class="card-header">
+                                <h3 class="card-title" data-i18n="settings-policies"><i class="fas fa-cog"></i> السياسات
+                                    العامة للفرع</h3>
+                            </div>
+                            <div class="card-body" style="display: flex; flex-direction: column; gap: var(--sp-4);">
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="settings-default-branch">الفرع الافتراضي
+                                        المعتمد</label>
+                                    <select id="settingsDefaultBranch" class="form-select">
+                                        <option value="Sana'a" data-i18n="Sana'a">فرع صنعاء</option>
+                                        <option value="Aden" data-i18n="Aden">فرع عدن</option>
+                                        <option value="Taiz" data-i18n="Taiz">فرع تعز</option>
+                                        <option value="Hadramout" data-i18n="Hadramout">فرع حضرموت</option>
+                                        <option value="Hodeidah" data-i18n="Hodeidah">فرع الحديدة</option>
+                                        <option value="Ibb" data-i18n="Ibb">فرع إب</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="settings-timeout">مهلة قفل الجلسة عند
+                                        الخمول</label>
+                                    <select id="settingsTimeout" class="form-select">
+                                        <option value="0" data-i18n="timeout-disabled">تعطيل القفل التلقائي</option>
+                                        <option value="300" data-i18n="timeout-5">5 دقائق</option>
+                                        <option value="900" data-i18n="timeout-15">15 دقيقة</option>
+                                        <option value="1800" data-i18n="timeout-30">30 دقيقة</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-top: var(--sp-2);">
+                                    <label class="checkbox-label" style="cursor: pointer;">
+                                        <input type="checkbox" id="settingsRequireSecondLevel" class="checkbox-input">
+                                        <span data-i18n="chk-second-level">تطلب موافقة مسؤول ثانٍ قبل ترحيل المستفيدين
+                                            الجدد</span>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-label" style="cursor: pointer;">
+                                        <input type="checkbox" id="settingsEnableRealSync" class="checkbox-input">
+                                        <span data-i18n="chk-real-sync">تفعيل التزامن اللحظي للبيانات مع قاعدة الفروع
+                                            الرئيسية</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UI & Maintenance Card -->
+                        <div class="card col-12" style="margin-top: var(--sp-2);">
+                            <div class="card-header">
+                                <h3 class="card-title" data-i18n="settings-visual-header"><i
+                                        class="fas fa-paint-brush"></i> المظهر البصري والصيانة</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-grid">
+                                    <div class="form-group col-6">
+                                        <label class="form-label" data-i18n="settings-theme-label">السمة البصرية
+                                            للنظام</label>
+                                        <div class="radio-group-inline" style="margin-top: var(--sp-1);">
+                                            <label class="radio-label" style="cursor: pointer;">
+                                                <input type="radio" name="settingsTheme" value="light" checked
+                                                    class="radio-input">
+                                                <span data-i18n="theme-light">المظهر النهاري (Light)</span>
+                                            </label>
+                                            <label class="radio-label" style="cursor: pointer;">
+                                                <input type="radio" name="settingsTheme" value="dark"
+                                                    class="radio-input">
+                                                <span data-i18n="theme-dark">المظهر الليلي (Dark)</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-6 flex-row-end">
+                                        <button class="btn btn-danger" id="settingsBtnResetSystem">
+                                            <i class="fas fa-trash-alt"></i> <span data-i18n="btn-reset-db">تهيئة ومسح
+                                                قاعدة البيانات</span>
+                                        </button>
+                                        <button class="btn btn-primary" id="settingsBtnSave">
+                                            <i class="fas fa-save"></i> <span data-i18n="btn-save-configs">حفظ جميع
+                                                الإعدادات</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         MODAL DIALOGS
+         ══════════════════════════════════════════════════════════ -->
+
+    <!-- Add/Edit Retiree Modal -->
+    <div id="retireeModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="retireeModalTitle" data-i18n="modal-retiree-add-title">إضافة ملف متقاعد جديد
+                </h3>
+                <button class="modal-close-btn" id="btnCloseRetireeModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="retireeForm" class="form-grid">
+                    <!-- 1. Retiree Full Name -->
+                    <div class="form-group col-12">
+                        <label class="form-label required" data-i18n="field-retiree-name">اسم المؤمن عليه / اسم
+                            المتقاعد</label>
+                        <input type="text" id="modalRetireeName" class="form-input" required
+                            placeholder="الاسم الثلاثي بالكامل" data-i18n-placeholder="retiree-name-placeholder">
+                    </div>
+
+                    <!-- 2. Employer + 3. Insurance Number -->
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="col-ins-code">الرقم التأميني</label>
+                        <input type="number" id="modalInsNo" class="form-input" required
+                            placeholder="أدخل الرقم التأميني" data-i18n-placeholder="ins-code-placeholder">
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-employer">جهة العمل</label>
+                        <input type="text" id="modalEmployer" class="form-input" required
+                            placeholder="مثال: وزارة التربية والتعليم" data-i18n-placeholder="employer-placeholder">
+                    </div>
+
+                    <!-- 4. Research Type + 5. Mother's Name -->
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-research-type">نوع البحث</label>
+                        <select id="modalResearchType" class="form-select" required>
+                            <option value="" data-i18n="select-research-type-option">-- اختر نوع البحث --</option>
+                            <option value="تنزيل معاش" data-i18n="تنزيل معاش">تنزيل معاش</option>
+                            <option value="إعادة معاش" data-i18n="إعادة معاش">إعادة معاش</option>
+                            <option value="تأكيد استحقاق" data-i18n="تأكيد استحقاق">تأكيد استحقاق</option>
+                            <option value="طلب محافظات" data-i18n="طلب محافظات">طلب محافظات</option>
+                            <option value="مؤمن عليه" data-i18n="مؤمن عليه">مؤمن عليه</option>
+                            <option value="متقاعد متوفي" data-i18n="متقاعد متوفي">متقاعد متوفي</option>
+                            <option value="إضافة مستفيد" data-i18n="إضافة مستفيد">إضافة مستفيد</option>
+                            <option value="استبعاد مستفيد" data-i18n="استبعاد مستفيد">استبعاد مستفيد</option>
+                            <option value="تقسيم معاش" data-i18n="تقسيم معاش">تقسيم معاش</option>
+                            <option value="ضم حصة" data-i18n="ضم حصة">ضم حصة</option>
+                            <option value="ضم نفقة" data-i18n="ضم نفقة">ضم نفقة</option>
+                            <option value="معاينة متقاعد" data-i18n="معاينة متقاعد">معاينة متقاعد</option>
+                            <option value="حالة جديدة (ربط جديد)" data-i18n="حالة جديدة (ربط جديد)">حالة جديدة (ربط
+                                جديد)
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-mother-name">اسم أم المتوفي</label>
+                        <input type="text" id="modalMotherName" class="form-input" required
+                            placeholder="الاسم الكامل لأم المتوفي" data-i18n-placeholder="mother-name-placeholder">
+                    </div>
+
+                    <!-- 6. Payment Authority + 7. Governorate Branch -->
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-payment-auth">جهة الصرف</label>
+                        <input type="text" id="modalPaymentAuthority" class="form-input" required
+                            placeholder="مثال: مكتب البريد العام" data-i18n-placeholder="payment-auth-placeholder">
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-gov-branch">فرع المحافظة</label>
+                        <input type="text" id="modalGovBranch" class="form-input" required
+                            placeholder="مثال: فرع أمانة العاصمة" data-i18n-placeholder="gov-branch-placeholder">
+                    </div>
+
+                    <!-- 8. Linking Number + 9. Category -->
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-linking">رقم الربط</label>
+                        <input type="number" id="modalLinkingNo" class="form-input" required
+                            placeholder="أدخل رقم الربط" data-i18n-placeholder="linking-no-placeholder">
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-category">الفئة</label>
+                        <select id="modalCategory" class="form-select" required>
+                            <option value="" data-i18n="select-category-option">-- اختر الفئة --</option>
+                            <option value="1" data-i18n="Heirs">ورثة</option>
+                            <option value="2" data-i18n="Living">أحياء</option>
+                        </select>
+                    </div>
+
+                    <!-- 10. Date of Birth + 11. Date of Death + 11b. Status -->
+                    <div class="form-group col-4">
+                        <label class="form-label required" data-i18n="field-dob">تاريخ الميلاد</label>
+                        <input type="date" id="modalDob" class="form-input" required>
+                    </div>
+                    <div class="form-group col-4" id="modalDodGroup">
+                        <label class="form-label" data-i18n="field-dod">تاريخ الوفاة</label>
+                        <input type="date" id="modalDod" class="form-input">
+                    </div>
+                    <div class="form-group col-4">
+                        <label class="form-label required" data-i18n="col-status">حالة الملف</label>
+                        <select id="modalStatus" class="form-select" required>
+                            <option value="Eligible" data-i18n="Eligible">مستحق الأهلية</option>
+                            <option value="Pending" data-i18n="Pending">قيد المراجعة</option>
+                            <option value="Suspended" data-i18n="Suspended">موقوف مؤقتاً</option>
+                            <option value="Deceased" data-i18n="Deceased">متوفى</option>
+                        </select>
+                    </div>
+
+                    <!-- 12. Address Section -->
+                    <div class="form-group col-4">
+                        <label class="form-label required" data-i18n="field-gov">المحافظة</label>
+                        <select id="modalGov" class="form-select" required>
+                            <option value="" data-i18n="select-gov-option">-- اختر المحافظة --</option>
+                            <option value="Sanaa" data-i18n="gov-sanaa">فرع صنعاء</option>
+                            <option value="Aden" data-i18n="gov-aden">فرع عدن</option>
+                            <option value="Taiz" data-i18n="gov-taiz">فرع تعز</option>
+                            <option value="Ibb" data-i18n="gov-ibb">فرع إب</option>
+                            <option value="Hodeidah" data-i18n="gov-hodeidah">فرع الحديدة</option>
+                            <option value="Mukalla" data-i18n="gov-mukalla">فرع المكلا</option>
+                            <option value="Sayun" data-i18n="gov-sayun">فرع سيئون</option>
+                            <option value="Shabwah" data-i18n="gov-shabwah">فرع شبوة</option>
+                            <option value="AlMahrah" data-i18n="gov-almahrah">فرع المهرة</option>
+                            <option value="Lahj" data-i18n="gov-lahj">فرع لحج</option>
+                            <option value="AlDhale" data-i18n="gov-aldhale">فرع الضالع</option>
+                            <option value="Marib" data-i18n="gov-marib">فرع مأرب</option>
+                            <option value="Socotra" data-i18n="gov-socotra">فرع سقطرى</option>
+                            <option value="Abyan" data-i18n="gov-abyan">فرع أبين</option>
+                            <option value="Amran" data-i18n="gov-amran">فرع عمران</option>
+                            <option value="Dhamar" data-i18n="gov-dhamar">فرع ذمار</option>
+                            <option value="Saada" data-i18n="gov-saada">فرع صعدة</option>
+                            <option value="AlJawf" data-i18n="gov-aljawf">فرع الجوف</option>
+                            <option value="AlBayda" data-i18n="gov-albayda">فرع البيضاء</option>
+                            <option value="AlMahwit" data-i18n="gov-almahwit">فرع المحويت</option>
+                            <option value="Hajjah" data-i18n="gov-hajjah">فرع حجة</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-4">
+                        <label class="form-label required" data-i18n="field-district">المديرية</label>
+                        <input type="text" id="modalDistrict" class="form-input" required placeholder="مثال: السبعين"
+                            data-i18n-placeholder="district-placeholder">
+                    </div>
+                    <div class="form-group col-4">
+                        <label class="form-label required" data-i18n="field-street">المنزل والحارة</label>
+                        <input type="text" id="modalStreet" class="form-input" required
+                            placeholder="مثال: حارة النصر، منزل 5" data-i18n-placeholder="street-placeholder">
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="col-12"
+                        style="display: flex; justify-content: flex-end; gap: var(--sp-3); border-top: 1px solid var(--color-border); padding-top: var(--sp-4); margin-top: var(--sp-2);">
+                        <button type="button" class="btn btn-outline" onclick="window.retireeUI.closeModal()"
+                            data-i18n="btn-cancel">إلغاء</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="btn-save-record">حفظ وتحديث
+                            السجل</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Beneficiary Modal -->
+    <div id="beneficiaryModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="benefModalTitle" data-i18n="modal-benef-add-title">إضافة مستحق (وريث) جديد
+                </h3>
+                <button class="modal-close-btn" id="btnCloseBenefModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="benefForm" class="form-grid">
+                    <div class="form-group col-12">
+                        <label class="form-label required" data-i18n="field-benef-name">اسم الوريث الكامل (ثلاثي
+                            بالكامل)</label>
+                        <input type="text" id="modalBenefName" class="form-input" required
+                            placeholder="مثال: ليلى أحمد علي الكاف" data-i18n-placeholder="benef-name-placeholder">
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-benef-dob">تاريخ ميلاد الوريث</label>
+                        <input type="date" id="modalBenefDob" class="form-input" required>
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-relationship">صلة القرابة بالمتقاعد</label>
+                        <select id="modalBenefRelation" class="form-select" required>
+                            <option value="Husband" data-i18n="Husband">زوج</option>
+                            <option value="Wife" data-i18n="Wife">زوجة</option>
+                            <option value="Son" data-i18n="Son">ابن</option>
+                            <option value="Daughter" data-i18n="Daughter">ابنة</option>
+                            <option value="Brother" data-i18n="Brother">أخ</option>
+                            <option value="Sister" data-i18n="Sister">أخت</option>
+                            <option value="Grandson" data-i18n="Grandson">حفيد</option>
+                            <option value="Mother" data-i18n="Mother">أم</option>
+                            <option value="Father" data-i18n="Father">أب</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-marital-status">الحالة الاجتماعية</label>
+                        <select id="modalBenefMarital" class="form-select" required>
+                            <option value="Single" data-i18n="Single">عازب/عزباء</option>
+                            <option value="Married" data-i18n="Married">متزوج/متزوجة</option>
+                            <option value="Widow" data-i18n="Widow">أرمل/أرملة</option>
+                            <option value="Divorced" data-i18n="Divorced">مطلق/مطلقة</option>
+                            <option value="Engaged" data-i18n="Engaged">خاطب/مخطوبة</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-employment-status">الحالة المهنية
+                            للوريث</label>
+                        <select id="modalBenefEmployment" class="form-select" required>
+                            <option value="Employee" data-i18n="Employee">موظف</option>
+                            <option value="Retired" data-i18n="Retired">متقاعد</option>
+                            <option value="Housewife" data-i18n="Housewife">ربة منزل</option>
+                            <option value="Military" data-i18n="Military">عسكري</option>
+                            <option value="Unemployed" data-i18n="Unemployed">بلا عمل</option>
+                            <option value="Self-employed" data-i18n="Self-employed">عمل خاص</option>
+                            <option value="Student" data-i18n="Student">طالب</option>
+                            <option value="Minor" data-i18n="Minor">قاصر</option>
+                            <option value="Expatriate" data-i18n="Expatriate">مغترب</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label" data-i18n="field-level-attachment">المستوى/المرفق</label>
+                        <input type="text" id="modalBenefLevelAttachment" class="form-input"
+                            placeholder="أدخل المستوى أو المرفق" data-i18n-placeholder="level-attachment-placeholder">
+                    </div>
+                    <div class="form-group col-6">
+                        <label class="form-label required" data-i18n="field-health-status">الوضع الصحي</label>
+                        <select id="modalBenefHealth" class="form-select" required>
+                            <option value="Healthy" data-i18n="Healthy">سليم صحياً</option>
+                            <option value="Unfit for Work by Medical Decision"
+                                data-i18n="Unfit for Work by Medical Decision">غير لائق للعمل بقرار طبي</option>
+                            <option value="Down Syndrome" data-i18n="Down Syndrome">متلازمة داون</option>
+                            <option value="Bedridden" data-i18n="Bedridden">طريح الفراش</option>
+                            <option value="Deceased" data-i18n="Deceased">متوفي/ـه</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group col-12">
+                        <label class="checkbox-label" style="cursor: pointer; margin-top: var(--sp-1);">
+                            <input type="checkbox" id="modalBenefMaleChk" class="checkbox-input">
+                            <span data-i18n="chk-male-rules">الوريث ذكر (لا ينطبق عليه شرط إدخال تاريخ الطلاق أو
+                                الترمل)</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group col-12" id="modalBenefDivorceGroup">
+                        <label class="form-label" data-i18n="field-divorce-date">تاريخ الطلاق أو الترمل (للإناث
+                            فقط)</label>
+                        <input type="date" id="modalBenefDivorceDate" class="form-input" disabled>
+                    </div>
+
+                    <div class="form-group col-12"
+                        style="border-top: 1px solid var(--color-border); padding-top: var(--sp-3); margin-top: var(--sp-1);">
+                        <label class="form-label required" data-i18n="field-eligibility-status">حالة أهلية الوريث ومخصص
+                            المعاش</label>
+                        <div class="radio-group-inline" style="margin-top: var(--sp-1);">
+                            <label class="radio-label" style="cursor: pointer;">
+                                <input type="radio" id="eligEligible" name="benefEligibility" value="Eligible" checked
+                                    class="radio-input">
+                                <span data-i18n="elig-active">مستحق (معاش نشط)</span>
+                            </label>
+                            <label class="radio-label" style="cursor: pointer;">
+                                <input type="radio" id="eligExcluded" name="benefEligibility" value="Not Eligible"
+                                    class="radio-input">
+                                <span data-i18n="elig-excluded">غير مستحق (مستبعد حالياً)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-12"
+                        style="display: flex; justify-content: flex-end; gap: var(--sp-3); border-top: 1px solid var(--color-border); padding-top: var(--sp-4); margin-top: var(--sp-1);">
+                        <button type="button" class="btn btn-outline" onclick="window.beneficiaryUI.closeModal()"
+                            data-i18n="btn-cancel">إلغاء</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="btn-insert-data">إدراج
+                            البيانات</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Researcher Opinion Modal -->
+    <div id="opinionModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="opinionModalTitle"><i class="fas fa-comment-alt"></i> رأي الباحث</h3>
+                <button class="modal-close-btn" id="btnCloseOpinionModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="opinionForm" class="form-grid" onsubmit="event.preventDefault();">
+                    <div class="form-group col-12">
+                        <label class="form-label required" for="opinionTextarea">رأي الباحث</label>
+                        <textarea id="opinionTextarea" class="form-input"
+                            style="height: 120px; padding: 10px; resize: vertical; line-height: 1.5;" required
+                            placeholder="يرجى كتابة رأي الباحث هنا قبل طباعة التقرير..."></textarea>
+                    </div>
+                    <div class="col-12"
+                        style="display: flex; justify-content: flex-end; gap: var(--sp-3); border-top: 1px solid var(--color-neutral-border); padding-top: var(--sp-4); margin-top: var(--sp-1);">
+                        <button type="button" class="btn btn-outline" id="btnCancelOpinion">إلغاء</button>
+                        <button type="button" class="btn btn-primary" id="btnSubmitOpinionPrint"><i
+                                class="fas fa-print"></i> طباعة</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Print Report Container -->
+    <div id="printReportArea" class="print-only"></div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Database & Service Scripts -->
+    <script src="db/indexedDB.js"></script>
+    <script src="db/retireesRepo.js"></script>
+    <script src="db/beneficiariesRepo.js"></script>
+
+    <script src="utils/validators.js"></script>
+    <script src="utils/formatters.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="services/retireeService.js"></script>
+    <script src="services/beneficiaryService.js"></script>
+    <script src="services/backupService.js"></script>
+    <script src="services/authService.js"></script>
+
+    <script src="ui/retireeUI.js"></script>
+    <script src="ui/beneficiaryUI.js"></script>
+    <script src="ui/reportsUI.js"></script>
+    <script src="ui/settingsUI.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
